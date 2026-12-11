@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>สร้างไอคอนแอปจาก Google Apps Script</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --c:#1e4fa3; --ink:#1b2430; --muted:#5b6675; --bg:#f4f6fa; --line:#e3e7ee; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Sarabun",system-ui,sans-serif; background:var(--bg); color:var(--ink); }
+  .wrap { max-width:960px; margin:0 auto; padding:28px 16px 48px; }
+  h1 { font-size:26px; margin:0 0 4px; }
+  .sub { color:var(--muted); margin:0 0 24px; }
+  .grid { display:grid; grid-template-columns:1.2fr 1fr; gap:18px; }
+  @media (max-width:760px) { .grid { grid-template-columns:1fr; } }
+  .card { background:#fff; border:1px solid var(--line); border-radius:16px; padding:20px; }
+  label { display:block; font-weight:600; margin:14px 0 6px; }
+  .card > label:first-child { margin-top:0; }
+  .hint { font-weight:400; color:var(--muted); font-size:14px; }
+  input[type=text], input[type=url] { width:100%; padding:11px 12px; font:inherit; font-size:16px;
+       border:1.5px solid var(--line); border-radius:10px; outline:none; }
+  input:focus { border-color:var(--c); }
+  input.bad { border-color:#d4380d; background:#fff2f0; }
+  .err { color:#d4380d; font-size:14px; margin-top:6px; min-height:1em; }
+  .row { display:flex; gap:10px; }
+  .row > div { flex:1; }
+  .swatches { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  .sw { width:34px; height:34px; border-radius:50%; border:3px solid #fff; box-shadow:0 0 0 1.5px var(--line); cursor:pointer; padding:0; }
+  .sw.on { box-shadow:0 0 0 2.5px var(--ink); }
+  input[type=color] { width:38px; height:38px; border:0; padding:0; background:none; cursor:pointer; }
+  .preview { display:flex; flex-direction:column; align-items:center; gap:14px; }
+  .phone { width:100%; max-width:280px; border-radius:28px; padding:26px 20px; background:linear-gradient(160deg,#5b7bb5,#2b3d63);
+           display:grid; grid-template-columns:repeat(4,1fr); gap:16px 10px; }
+  .app { display:flex; flex-direction:column; align-items:center; gap:5px; }
+  .app img, .app .ph { width:52px; height:52px; border-radius:12px; }
+  .app .ph { background:rgba(255,255,255,.22); }
+  .app span { color:#fff; font-size:11px; max-width:62px; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; text-shadow:0 1px 2px rgba(0,0,0,.4); }
+  .out { margin-top:18px; }
+  .out h2 { font-size:18px; margin:0 0 10px; }
+  .linkbox { display:flex; gap:8px; }
+  .linkbox input { font-size:14px; color:var(--muted); }
+  .btn { padding:11px 16px; border-radius:10px; border:0; background:var(--c); color:#fff; font:inherit; font-weight:700; cursor:pointer; white-space:nowrap; }
+  .btn.ghost { background:#fff; color:var(--c); border:1.5px solid var(--line); }
+  .btn:disabled { opacity:.45; cursor:default; }
+  .actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+  #qr { display:flex; justify-content:center; margin-top:14px; }
+  #qr svg { width:180px; height:180px; }
+  textarea { width:100%; min-height:110px; font:inherit; font-size:15px; padding:10px 12px; border:1.5px solid var(--line); border-radius:10px; resize:vertical; }
+  .toast { position:fixed; bottom:24px; left:50%; transform:translateX(-50%); background:#1b2430; color:#fff; padding:10px 18px; border-radius:999px; font-size:15px; opacity:0; transition:.2s; pointer-events:none; }
+  .toast.on { opacity:1; }
+  .hide { display:none !important; }
+  .modes { display:flex; gap:10px; flex-wrap:wrap; }
+  .mode { display:flex !important; align-items:center; gap:6px; margin:0 !important; font-weight:400 !important;
+          border:1.5px solid var(--line); border-radius:10px; padding:9px 14px; cursor:pointer; }
+  .mode:has(input:checked) { border-color:var(--c); background:#eef3fb; }
+  .logos { display:flex; flex-wrap:wrap; gap:12px; }
+  .logo { border:2px solid var(--line); border-radius:16px; padding:6px; background:#fff; cursor:pointer; width:92px; text-align:center; font:inherit; font-size:12px; color:var(--muted); }
+  .logo img { width:76px; height:76px; border-radius:16px; display:block; margin-bottom:4px; }
+  .logo.on { border-color:var(--c); box-shadow:0 0 0 2px var(--c); }
+  .foot { color:var(--muted); font-size:13.5px; margin-top:22px; line-height:1.6; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>สร้างไอคอนแอปจาก Google Apps Script</h1>
+  <p class="sub">วางลิงก์ /exec ตั้งชื่อ เลือกไอคอน แล้วนำลิงก์ติดตั้งไปแชร์ใน LINE — ไม่ต้องแก้สคริปต์ของใคร</p>
+
+  <div class="grid">
+    <div class="card">
+      <label for="url">ลิงก์ Google Apps Script <span class="hint">(ลงท้ายด้วย /exec)</span></label>
+      <input type="url" id="url" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off">
+      <div class="err" id="urlErr"></div>
+
+      <label for="name">ชื่อแอป <span class="hint">(แสดงใต้ไอคอน สั้น ๆ จะดีที่สุด)</span></label>
+      <input type="text" id="name" maxlength="40" placeholder="เช่น รายงานเหตุ">
+
+      <label>แบบไอคอน</label>
+      <div class="modes">
+        <label class="mode"><input type="radio" name="mode" value="text" checked> ตัวอักษร / อีโมจิ</label>
+        <label class="mode"><input type="radio" name="mode" value="logo" id="modeLogo"> รูปโลโก้</label>
+      </div>
+
+      <div id="logoBox" class="hide">
+        <label for="logo">เลือกโลโก้</label>
+        <div class="logos" id="logos"></div>
+        <div class="hint" id="logoEmpty" style="margin-top:6px"></div>
+      </div>
+
+      <div id="textBox">
+      <div class="row">
+        <div>
+          <label for="itext">ตัวอักษรบนไอคอน <span class="hint">(1–3 ตัว หรืออีโมจิ)</span></label>
+          <input type="text" id="itext" maxlength="8" placeholder="เช่น รง หรือ 📊">
+        </div>
+      </div>
+
+      <label>สีไอคอน</label>
+      <div class="swatches" id="swatches"></div>
+      </div>
+    </div>
+
+    <div class="card preview">
+      <div class="phone" id="phone"></div>
+      <div class="hint">ตัวอย่างบนหน้าจอโทรศัพท์</div>
+    </div>
+  </div>
+
+  <div class="card out">
+    <h2>ลิงก์ติดตั้ง</h2>
+    <div class="linkbox">
+      <input type="text" id="outLink" readonly placeholder="กรอกลิงก์ด้านบนก่อน">
+      <button class="btn" id="btnCopy" disabled>คัดลอก</button>
+    </div>
+    <div class="actions">
+      <button class="btn ghost" id="btnOpen" disabled>ลองเปิดหน้าติดตั้ง</button>
+      <button class="btn ghost" id="btnQR" disabled>ดาวน์โหลด QR</button>
+    </div>
+    <div id="qr"></div>
+
+    <h2 style="margin-top:22px">ข้อความสำหรับส่งใน LINE</h2>
+    <textarea id="msg" readonly></textarea>
+    <div class="actions"><button class="btn" id="btnCopyMsg" disabled>คัดลอกข้อความ</button></div>
+  </div>
+
+  <div class="foot">
+    ลิงก์ Apps Script ถูกเก็บไว้ในตัวลิงก์ติดตั้งเท่านั้น ไม่ได้บันทึกไว้ที่เว็บนี้<br>
+    สิทธิ์การเข้าถึงข้อมูลยังเป็นไปตามที่เจ้าของสคริปต์ตั้งไว้ (เช่น ต้องล็อกอิน Google หรือไม่)
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="common.js"></script>
+<script src="qrcode.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const COLORS = ['1e4fa3','0f766e','15803d','b45309','c2410c','b91c1c','be185d','7c3aed','334155','111827'];
+let color = COLORS[0];
+let installUrl = '';
+
+COLORS.forEach(c => {
+  const b = document.createElement('button');
+  b.className = 'sw' + (c === color ? ' on' : '');
+  b.style.background = '#' + c;
+  b.title = '#' + c;
+  b.onclick = () => { color = c; picker.value = '#' + c; mark(); update(); };
+  $('swatches').appendChild(b);
+});
+const picker = document.createElement('input');
+picker.type = 'color'; picker.value = '#' + color; picker.title = 'เลือกสีเอง';
+picker.oninput = () => { color = picker.value.slice(1); mark(); update(); };
+$('swatches').appendChild(picker);
+function mark() { [...document.querySelectorAll('.sw')].forEach(b => b.classList.toggle('on', b.title === '#' + color)); }
+
+['url', 'name', 'itext'].forEach(id => $(id).addEventListener('input', update));
+
+let mode = 'text', logoId = null, logoList = [];
+document.querySelectorAll('input[name=mode]').forEach(r => r.onchange = () => {
+  mode = r.value;
+  $('logoBox').classList.toggle('hide', mode !== 'logo');
+  $('textBox').classList.toggle('hide', mode !== 'text');
+  update();
+});
+fetch('icons/icons.json', { cache: 'no-cache' }).then(r => r.json()).then(list => {
+  logoList = list.filter(x => cleanIconId(x.id));
+  if (!logoList.length) { $('logoEmpty').textContent = 'ยังไม่มีโลโก้ในโฟลเดอร์ icons/'; return; }
+  logoList.forEach((x, k) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'logo' + (k === 0 ? ' on' : ''); b.dataset.id = x.id;
+    b.innerHTML = `<img src="icons/${x.id}.png" alt=""><span></span>`;
+    b.querySelector('span').textContent = x.label || x.id;
+    b.onclick = () => { logoId = x.id; document.querySelectorAll('.logo').forEach(e => e.classList.toggle('on', e === b)); update(); };
+    $('logos').appendChild(b);
+  });
+  logoId = logoList[0].id;
+  update();
+}).catch(() => { $('logoEmpty').textContent = 'โหลดรายการโลโก้ไม่ได้ (ต้องเปิดผ่านเว็บ ไม่ใช่เปิดไฟล์ตรง ๆ)'; });
+
+function update() {
+  const raw = $('url').value.trim();
+  const target = raw ? validateTarget(raw) : null;
+  const name = $('name').value.trim() || 'แอป';
+  const itext = $('itext').value.trim() || Array.from(name)[0];
+
+  $('url').classList.toggle('bad', !!raw && !target);
+  $('urlErr').textContent = raw && !target ? 'ต้องเป็นลิงก์ https://script.google.com/... เท่านั้น' : '';
+
+  // ตัวอย่างไอคอนบนหน้าจอ
+  const useLogo = mode === 'logo' && logoId;
+  const icon = useLogo ? 'icons/' + logoId + '.png' : drawIcon(120, itext, '#' + color, false);
+  const ph = '<div class="app"><div class="ph"></div><span>&nbsp;</span></div>';
+  $('phone').innerHTML = ph.repeat(5) + `<div class="app"><img src="${icon}"><span></span></div>` + ph.repeat(6);
+  $('phone').querySelector('.app img + span').textContent = name;
+
+  const ok = !!target;
+  ['btnCopy', 'btnOpen', 'btnQR', 'btnCopyMsg'].forEach(id => $(id).disabled = !ok);
+  if (!ok) { installUrl = ''; $('outLink').value = ''; $('qr').innerHTML = ''; $('msg').value = ''; return; }
+
+  const p = new URLSearchParams();
+  targetToParams(target, p);
+  p.set('n', name);
+  if (useLogo) {
+    p.set('i', logoId);
+    const lc = (logoList.find(x => x.id === logoId) || {}).color;
+    if (lc) p.set('c', lc);
+  } else {
+    if ($('itext').value.trim()) p.set('t', itext);
+    p.set('c', color);
+  }
+  const base = location.href.replace(/[?#].*$/, '').replace(/[^/]*$/, '') + 'app.html';
+  installUrl = base + '?' + p.toString() + '&openExternalBrowser=1';
+  $('outLink').value = installUrl;
+
+  const qr = qrcode(0, 'M'); qr.addData(installUrl); qr.make();
+  $('qr').innerHTML = qr.createSvgTag({ cellSize: 5, margin: 2, scalable: true });
+
+  $('msg').value =
+`📱 ติดตั้งแอป "${name}" ไว้บนหน้าจอโทรศัพท์
+กดลิงก์นี้ แล้วทำตามขั้นตอนบนหน้าจอ (ประมาณ 10 วินาที)
+${installUrl}`;
+}
+
+function copy(text, label) {
+  navigator.clipboard.writeText(text).then(() => toast(label), () => {
+    const t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select();
+    document.execCommand('copy'); t.remove(); toast(label);
+  });
+}
+function toast(s) { const t = $('toast'); t.textContent = s; t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 1600); }
+
+$('btnCopy').onclick = () => copy(installUrl, 'คัดลอกลิงก์แล้ว');
+$('btnCopyMsg').onclick = () => copy($('msg').value, 'คัดลอกข้อความแล้ว');
+$('btnOpen').onclick = () => window.open(installUrl.replace('&openExternalBrowser=1', ''), '_blank');
+$('btnQR').onclick = () => {
+  const qr = qrcode(0, 'M'); qr.addData(installUrl); qr.make();
+  const n = qr.getModuleCount(), cell = 12, m = 4, size = (n + m * 2) * cell;
+  const c = document.createElement('canvas'); c.width = c.height = size;
+  const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, size, size); g.fillStyle = '#000';
+  for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (qr.isDark(r, k)) g.fillRect((k + m) * cell, (r + m) * cell, cell, cell);
+  const a = document.createElement('a');
+  a.download = 'QR-' + ($('name').value.trim() || 'app') + '.png';
+  a.href = c.toDataURL('image/png'); a.click();
+};
+
+document.fonts.ready.then(update);
+update();
+</script>
+</body>
+</html>

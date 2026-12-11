@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="แอป" id="metaTitle">
+<meta name="theme-color" content="#1e4fa3" id="metaTheme">
+<link rel="apple-touch-icon" href="" id="touchIcon">
+<link rel="icon" href="" id="favIcon">
+<link rel="manifest" href="" id="manifestLink">
+<title>แอป</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --c:#1e4fa3; --ink:#1b2430; --muted:#5b6675; --bg:#f4f6fa; --card:#fff; --line:#e3e7ee; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Sarabun",system-ui,sans-serif; background:var(--bg); color:var(--ink);
+         min-height:100vh; display:flex; justify-content:center; padding:env(safe-area-inset-top) 16px 32px; }
+  .wrap { width:100%; max-width:440px; padding-top:28px; }
+  .head { text-align:center; margin-bottom:22px; }
+  .head img { width:96px; height:96px; border-radius:22px; box-shadow:0 8px 24px rgba(0,0,0,.15); }
+  .head h1 { font-size:24px; margin:14px 0 4px; }
+  .head p { margin:0; color:var(--muted); font-size:15px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px; margin-bottom:14px; }
+  .card h2 { font-size:17px; margin:0 0 12px; }
+  ol { margin:0; padding:0; list-style:none; counter-reset:s; }
+  ol li { counter-increment:s; display:flex; gap:12px; align-items:flex-start; padding:10px 0; font-size:16px; line-height:1.5; }
+  ol li + li { border-top:1px dashed var(--line); }
+  ol li::before { content:counter(s); flex:none; width:28px; height:28px; border-radius:50%; background:var(--c); color:#fff;
+                  font-weight:700; display:flex; align-items:center; justify-content:center; font-size:15px; }
+  .ico { display:inline-flex; vertical-align:-5px; width:22px; height:22px; border:1px solid var(--line); border-radius:6px;
+         align-items:center; justify-content:center; background:#fafbfc; margin:0 2px; }
+  .btn { display:block; width:100%; text-align:center; padding:14px; border-radius:12px; border:0; font:inherit;
+         font-size:17px; font-weight:700; cursor:pointer; text-decoration:none; }
+  .btn-main { background:var(--c); color:#fff; }
+  .btn-ghost { background:transparent; color:var(--c); border:1.5px solid var(--line); font-weight:600; }
+  .note { font-size:14px; color:var(--muted); margin-top:10px; line-height:1.5; }
+  .warn { background:#fff7e6; border-color:#ffd591; }
+  .hide { display:none !important; }
+  .arrow { position:fixed; bottom:6px; left:50%; transform:translateX(-50%); font-size:34px; animation:bob 1.2s infinite; }
+  @keyframes bob { 50% { transform:translate(-50%, 8px); } }
+  .splash { position:fixed; inset:0; background:var(--c); color:#fff; display:flex; flex-direction:column;
+            align-items:center; justify-content:center; gap:18px; text-align:center; padding:24px; }
+  .splash img { width:110px; height:110px; border-radius:26px; box-shadow:0 10px 30px rgba(0,0,0,.25); }
+  .splash .sp { width:30px; height:30px; border:3px solid rgba(255,255,255,.35); border-top-color:#fff; border-radius:50%; animation:r 0.8s linear infinite; }
+  .splash a { color:#fff; font-weight:700; }
+  @keyframes r { to { transform:rotate(360deg); } }
+  #qr { display:flex; justify-content:center; padding:6px 0; }
+  #qr img, #qr svg { width:200px; height:200px; }
+</style>
+</head>
+<body>
+
+<!-- หน้าจอตอนเปิดจากไอคอน: เด้งไปที่ Apps Script -->
+<div class="splash hide" id="splash">
+  <img id="splashIcon" alt="">
+  <div style="font-size:20px;font-weight:700" id="splashName"></div>
+  <div class="sp"></div>
+  <div id="slow" class="hide" style="font-size:15px">ถ้าหน้าไม่เปิด <a id="slowLink" href="#">แตะที่นี่</a></div>
+</div>
+
+<div class="wrap" id="main">
+  <div class="head">
+    <img id="headIcon" alt="">
+    <h1 id="appName">แอป</h1>
+    <p>ติดตั้งไอคอนไว้บนหน้าจอโทรศัพท์</p>
+  </div>
+
+  <!-- ลิงก์เสีย -->
+  <div class="card warn hide" id="boxError">
+    <h2>ลิงก์ไม่ถูกต้อง</h2>
+    <div>ลิงก์ติดตั้งนี้ไม่สมบูรณ์ กรุณาขอลิงก์ใหม่จากผู้ที่ส่งให้</div>
+  </div>
+
+  <!-- เปิดอยู่ใน LINE / แอปแชท -->
+  <div class="card warn hide" id="boxInApp">
+    <h2>ต้องเปิดในเบราว์เซอร์ก่อน</h2>
+    <div style="margin-bottom:14px">ตอนนี้เปิดอยู่ในแอปแชท ซึ่งติดตั้งไอคอนไม่ได้</div>
+    <a class="btn btn-main" id="btnExternal" href="#">เปิดใน <span id="browserName">เบราว์เซอร์</span></a>
+    <div class="note">ถ้ากดแล้วไม่เปลี่ยน ให้กดเมนู <b>⋯</b> มุมจอ แล้วเลือก “เปิดในเบราว์เซอร์” / “Open in Safari”</div>
+  </div>
+
+  <!-- iOS -->
+  <div class="card hide" id="boxIOS">
+    <h2>วิธีติดตั้งบน iPhone / iPad</h2>
+    <ol>
+      <li><div>แตะปุ่ม <b>แชร์</b>
+        <span class="ico"><svg width="14" height="16" viewBox="0 0 14 18" fill="none" stroke="#0a84ff" stroke-width="1.7"><path d="M7 1v11M3.5 4.5 7 1l3.5 3.5M4 8H1.5v9h11V8H10"/></svg></span>
+        ที่แถบด้านล่าง (หรือด้านบนบน iPad)</div></li>
+      <li><div>เลื่อนลงแล้วเลือก <b>“เพิ่มไปยังหน้าจอโฮม”</b>
+        <span class="ico"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#333" stroke-width="1.5"><rect x="1.5" y="1.5" width="13" height="13" rx="3"/><path d="M8 5v6M5 8h6"/></svg></span>
+        <br><span style="color:var(--muted);font-size:14px">(Add to Home Screen)</span></div></li>
+      <li><div>แตะ <b>“เพิ่ม”</b> มุมขวาบน — เสร็จแล้ว ไอคอนจะอยู่บนหน้าจอ</div></li>
+    </ol>
+    <div class="note" id="iosNotSafari">ถ้าไม่เห็นเมนูนี้ ให้เปิดลิงก์นี้ใน <b>Safari</b></div>
+  </div>
+  <div class="arrow hide" id="iosArrow">⬇️</div>
+
+  <!-- Android -->
+  <div class="card hide" id="boxAndroid">
+    <h2>ติดตั้งบน Android</h2>
+    <button class="btn btn-main hide" id="btnInstall">ติดตั้งแอป</button>
+    <div id="androidManual">
+      <ol>
+        <li><div>แตะเมนู <b>⋮</b> มุมขวาบนของ Chrome</div></li>
+        <li><div>เลือก <b>“ติดตั้งแอป”</b> หรือ <b>“เพิ่มลงในหน้าจอหลัก”</b></div></li>
+        <li><div>แตะ <b>“ติดตั้ง” / “เพิ่ม”</b> — ไอคอนจะอยู่บนหน้าจอ</div></li>
+      </ol>
+    </div>
+    <div class="note hide" id="androidDone">ติดตั้งแล้ว เปิดจากไอคอนบนหน้าจอได้เลย</div>
+  </div>
+
+  <!-- คอมพิวเตอร์ -->
+  <div class="card hide" id="boxDesktop">
+    <h2>สแกนด้วยโทรศัพท์เพื่อติดตั้ง</h2>
+    <div id="qr"></div>
+    <div class="note" style="text-align:center">เปิดกล้องโทรศัพท์แล้วสแกน QR นี้</div>
+  </div>
+
+  <a class="btn btn-ghost hide" id="btnOpenNow" href="#">เปิดใช้งานเลย (ไม่ติดตั้ง)</a>
+</div>
+
+<script src="common.js"></script>
+<script src="qrcode.js"></script>
+<script>
+(async function () {
+  const params = new URLSearchParams(location.search);
+  const target = paramsToTarget(params);
+  const name = (params.get('n') || 'แอป').slice(0, 40);
+  const iconText = (params.get('t') || Array.from(name)[0] || '?').slice(0, 8);
+  const color = cleanColor(params.get('c'));
+  const iconId = cleanIconId(params.get('i'));
+  const $ = id => document.getElementById(id);
+  const show = id => $(id).classList.remove('hide');
+
+  document.documentElement.style.setProperty('--c', color);
+  document.title = name;
+  $('metaTitle').content = name;
+  $('metaTheme').content = color;
+  $('appName').textContent = name;
+  $('splashName').textContent = name;
+
+  if (!target) { show('boxError'); return; }
+
+  // ----- เปิดจากไอคอนบนหน้าจอ -> เด้งไปที่ Apps Script ทันที -----
+  if (IS_STANDALONE || params.get('launch') === '1') {
+    $('main').classList.add('hide');
+    show('splash');
+    $('slowLink').href = target;
+    setTimeout(() => show('slow'), 2500);
+    location.replace(target);
+    drawAll(); // วาดไอคอนให้ splash (ไม่ต้องรอ)
+    return;
+  }
+
+  // ----- ลบพารามิเตอร์ของ LINE ออกจาก URL (ไม่ให้ติดไปกับไอคอน) -----
+  if (params.has('openExternalBrowser') && !IN_LINE) {
+    params.delete('openExternalBrowser');
+    history.replaceState(null, '', location.pathname + '?' + params.toString());
+  }
+
+  // ----- วาดไอคอน + ตั้งค่า manifest (ต้องรอฟอนต์ไทยโหลดก่อน) -----
+  if (!iconId) try { await Promise.race([document.fonts.load('700 64px Sarabun', iconText), new Promise(r => setTimeout(r, 1500))]); } catch (e) {}
+  drawAll();
+
+  $('btnOpenNow').href = target;
+  show('btnOpenNow');
+
+  if (IN_LINE || IN_OTHER_INAPP) {
+    const u = new URL(location.href);
+    u.searchParams.set('openExternalBrowser', '1');
+    $('btnExternal').href = u.toString();
+    $('browserName').textContent = IS_IOS ? 'Safari' : 'Chrome';
+    show('boxInApp');
+    return;
+  }
+
+  if (IS_IOS) {
+    show('boxIOS');
+    const isSafari = /Safari/.test(UA) && !/CriOS|FxiOS|EdgiOS|OPiOS/.test(UA);
+    if (isSafari) { $('iosNotSafari').classList.add('hide'); if (!/iPad/.test(UA)) show('iosArrow'); }
+  } else if (IS_ANDROID) {
+    show('boxAndroid');
+    let deferred = null;
+    window.addEventListener('beforeinstallprompt', e => {
+      e.preventDefault(); deferred = e;
+      show('btnInstall'); $('androidManual').classList.add('hide');
+    });
+    $('btnInstall').onclick = async () => {
+      if (!deferred) return;
+      deferred.prompt();
+      const r = await deferred.userChoice;
+      if (r.outcome === 'accepted') { $('btnInstall').classList.add('hide'); show('androidDone'); }
+      deferred = null;
+    };
+    window.addEventListener('appinstalled', () => { $('btnInstall').classList.add('hide'); show('androidDone'); });
+  } else {
+    show('boxDesktop');
+    try {
+      const qr = qrcode(0, 'M'); qr.addData(location.href); qr.make();
+      $('qr').innerHTML = qr.createSvgTag({ cellSize: 6, margin: 2, scalable: true });
+    } catch (e) { $('qr').textContent = 'สร้าง QR ไม่ได้'; }
+  }
+
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+
+  function drawAll() {
+    let i180, i192, i512, m512;
+    if (iconId) {
+      i180 = i192 = i512 = siteBase() + 'icons/' + iconId + '.png';
+      m512 = siteBase() + 'icons/' + iconId + '-maskable.png';
+    } else {
+      i180 = drawIcon(180, iconText, color, false);
+      i192 = drawIcon(192, iconText, color, false);
+      i512 = drawIcon(512, iconText, color, false);
+      m512 = drawIcon(512, iconText, color, true);
+    }
+    $('touchIcon').href = i180;
+    $('favIcon').href = i192;
+    $('headIcon').src = i512;
+    $('splashIcon').src = i512;
+
+    // manifest แบบสร้างสด (ไม่ต้องเก็บไฟล์ต่อแอปใน repo)
+    const base = location.origin + location.pathname;
+    const keep = new URLSearchParams();
+    ['s', 'u', 'n', 't', 'c', 'i'].forEach(k => params.get(k) && keep.set(k, params.get(k)));
+    const startUrl = base + '?' + keep.toString() + '&launch=1';
+    const manifest = {
+      id: startUrl,
+      name: name,
+      short_name: name.slice(0, 12),
+      start_url: startUrl,
+      scope: base.replace(/[^/]*$/, ''),
+      display: 'standalone',
+      background_color: color,
+      theme_color: color,
+      icons: [
+        { src: i192, sizes: '192x192', type: 'image/png', purpose: 'any' },
+        { src: i512, sizes: '512x512', type: 'image/png', purpose: 'any' },
+        { src: m512, sizes: '512x512', type: 'image/png', purpose: 'maskable' }
+      ]
+    };
+    $('manifestLink').href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest));
+  }
+})();
+</script>
+</body>
+</html>
