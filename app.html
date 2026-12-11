@@ -17,112 +17,242 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-  :root { --c:#1e4fa3; --ink:#1b2430; --muted:#5b6675; --bg:#f4f6fa; --card:#fff; --line:#e3e7ee; }
+  :root { --c:#1e4fa3; --ink:#1b2430; --muted:#5b6675; --bg:#eef2f7; --card:#fff; --line:#e3e7ee; --hot:#e11d2e; --ios:#0a84ff; }
   * { box-sizing:border-box; }
   body { margin:0; font-family:"Sarabun",system-ui,sans-serif; background:var(--bg); color:var(--ink);
-         min-height:100vh; display:flex; justify-content:center; padding:env(safe-area-inset-top) 16px 32px; }
-  .wrap { width:100%; max-width:440px; padding-top:28px; }
-  .head { text-align:center; margin-bottom:22px; }
-  .head img { width:96px; height:96px; border-radius:22px; box-shadow:0 8px 24px rgba(0,0,0,.15); }
-  .head h1 { font-size:24px; margin:14px 0 4px; }
-  .head p { margin:0; color:var(--muted); font-size:15px; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px; margin-bottom:14px; }
-  .card h2 { font-size:17px; margin:0 0 12px; }
-  ol { margin:0; padding:0; list-style:none; counter-reset:s; }
-  ol li { counter-increment:s; display:flex; gap:12px; align-items:flex-start; padding:10px 0; font-size:16px; line-height:1.5; }
-  ol li + li { border-top:1px dashed var(--line); }
-  ol li::before { content:counter(s); flex:none; width:28px; height:28px; border-radius:50%; background:var(--c); color:#fff;
-                  font-weight:700; display:flex; align-items:center; justify-content:center; font-size:15px; }
-  .ico { display:inline-flex; vertical-align:-5px; width:22px; height:22px; border:1px solid var(--line); border-radius:6px;
-         align-items:center; justify-content:center; background:#fafbfc; margin:0 2px; }
-  .btn { display:block; width:100%; text-align:center; padding:14px; border-radius:12px; border:0; font:inherit;
-         font-size:17px; font-weight:700; cursor:pointer; text-decoration:none; }
-  .btn-main { background:var(--c); color:#fff; }
-  .btn-ghost { background:transparent; color:var(--c); border:1.5px solid var(--line); font-weight:600; }
-  .note { font-size:14px; color:var(--muted); margin-top:10px; line-height:1.5; }
-  .warn { background:#fff7e6; border-color:#ffd591; }
+         min-height:100vh; padding:0 0 40px; -webkit-text-size-adjust:100%; }
+  .hero { background:linear-gradient(160deg, var(--c), #0b1526); color:#fff; text-align:center;
+          padding:calc(env(safe-area-inset-top) + 28px) 20px 56px; border-radius:0 0 28px 28px; }
+  .hero img { width:96px; height:96px; border-radius:22px; box-shadow:0 10px 28px rgba(0,0,0,.35); }
+  .hero h1 { font-size:26px; margin:14px 0 4px; }
+  .hero p { margin:0; opacity:.85; font-size:15.5px; }
+  .wrap { max-width:460px; margin:-36px auto 0; padding:0 14px; }
+  .card { background:var(--card); border-radius:20px; padding:18px; margin-bottom:14px; box-shadow:0 4px 16px rgba(20,40,80,.08); }
+  .pill { display:inline-block; background:#e8eefb; color:var(--c); font-weight:700; font-size:13px; border-radius:999px; padding:3px 12px; margin-bottom:8px; }
+  .card h2 { font-size:19px; margin:0 0 6px; }
+  .card .t { font-size:16.5px; line-height:1.55; margin:0; }
+  .shead { display:flex; align-items:center; gap:12px; margin-bottom:6px; }
+  .snum { flex:none; width:40px; height:40px; border-radius:50%; background:var(--c); color:#fff; font-weight:700; font-size:20px; display:flex; align-items:center; justify-content:center; }
+  .shead h2 { margin:0; font-size:19px; line-height:1.3; }
+  .btn { display:block; width:100%; text-align:center; padding:15px; border-radius:14px; border:0; font:inherit;
+         font-size:18px; font-weight:700; cursor:pointer; text-decoration:none; }
+  .btn-main { background:var(--c); color:#fff; box-shadow:0 6px 16px rgba(30,79,163,.35); }
+  .btn-ghost { background:#fff; color:var(--c); border:1.5px solid var(--line); font-weight:600; font-size:16px; }
+  .note { font-size:14.5px; color:var(--muted); margin-top:10px; line-height:1.5; }
+  .warn { background:#fff7e6; }
   .hide { display:none !important; }
-  .arrow { position:fixed; bottom:6px; left:50%; transform:translateX(-50%); font-size:34px; animation:bob 1.2s infinite; }
-  @keyframes bob { 50% { transform:translate(-50%, 8px); } }
+  .done { background:linear-gradient(160deg,#e9f8ef,#fff); }
+
+  /* ---------- phone illustrations ---------- */
+  .mock { width:210px; margin:14px auto 4px; border:7px solid #15181d; border-radius:30px; overflow:hidden; background:#fff; position:relative; font-size:12px; box-shadow:0 8px 20px rgba(0,0,0,.12); }
+  .mock .sb { height:20px; display:flex; justify-content:space-between; align-items:center; padding:0 14px; font-size:10px; font-weight:700; }
+  .mock .pg { padding:14px 12px; text-align:center; background:#f4f6fa; height:150px; }
+  .mock .pg img { width:44px; height:44px; border-radius:11px; }
+  .mock .pg .l { height:7px; border-radius:4px; background:#dfe4ec; margin:7px auto; }
+  .iosbar { display:flex; justify-content:space-around; align-items:center; height:40px; background:#f7f7f9; border-top:1px solid #ddd; color:var(--ios); font-size:16px; }
+  .iosbar span { width:30px; height:30px; display:flex; align-items:center; justify-content:center; border-radius:8px; position:relative; }
+  .hot { position:relative; }
+  .hot::after { content:""; position:absolute; inset:-5px; border:3px solid var(--hot); border-radius:10px; animation:pulse 1.4s ease-out infinite; pointer-events:none; }
+  @keyframes pulse { 0% { opacity:1; transform:scale(.92); } 70% { opacity:.15; transform:scale(1.12); } 100% { opacity:0; transform:scale(1.15); } }
+  .tap { position:absolute; font-size:24px; animation:tap 1.4s ease-in-out infinite; z-index:3; pointer-events:none; }
+  @keyframes tap { 0%,100% { transform:translate(0,0); } 50% { transform:translate(-3px,-6px); } }
+  .sheet { background:#e9e9ef; padding:8px; }
+  .sheet .hd { background:#fff; border-radius:10px; padding:7px; display:flex; gap:7px; align-items:center; text-align:left; margin-bottom:7px; }
+  .sheet .hd img { width:28px; height:28px; border-radius:7px; }
+  .sheet .grp { background:#fff; border-radius:10px; margin-bottom:7px; }
+  .sheet .row { display:flex; justify-content:space-between; padding:7px 10px; border-bottom:1px solid #eee; }
+  .sheet .row:last-child { border-bottom:0; }
+  .sheet .row.hot { font-weight:700; }
+  .addb { background:#f2f2f6; height:190px; }
+  .addb .top { display:flex; justify-content:space-between; align-items:center; padding:9px 10px; background:#fafafa; border-bottom:1px solid #ddd; font-size:11.5px; }
+  .addb .top .b { color:var(--ios); }
+  .addb .bx { background:#fff; margin:10px; border-radius:10px; padding:9px; display:flex; gap:9px; align-items:center; text-align:left; }
+  .addb .bx img { width:40px; height:40px; border-radius:10px; }
+  .home { background:linear-gradient(165deg,#6e8fc4,#2c3f66); padding:14px 12px 18px; display:grid; grid-template-columns:repeat(4,1fr); gap:12px 6px; }
+  .home .a { display:flex; flex-direction:column; align-items:center; gap:3px; }
+  .home .a div, .home .a img { width:34px; height:34px; border-radius:9px; }
+  .home .a div { background:rgba(255,255,255,.28); }
+  .home .a span { color:#fff; font-size:8.5px; white-space:nowrap; max-width:46px; overflow:hidden; text-overflow:ellipsis; }
+  .curl { display:flex; align-items:center; gap:6px; background:#f1f3f4; padding:6px 8px; border-bottom:1px solid #ddd; font-size:10px; }
+  .curl .u { flex:1; background:#fff; border-radius:10px; padding:3px 8px; color:#444; text-align:left; white-space:nowrap; overflow:hidden; }
+  .curl .d { width:22px; text-align:center; font-weight:700; font-size:16px; }
+  .amenu { position:absolute; right:6px; top:50px; width:150px; background:#fff; border-radius:8px; box-shadow:0 6px 18px rgba(0,0,0,.25); text-align:left; z-index:2; padding:4px 0; }
+  .amenu div { padding:6px 10px; }
+  .amenu .hot { font-weight:700; }
+  .adlg { position:absolute; left:12px; right:12px; top:60px; background:#fff; border-radius:12px; padding:12px; text-align:left; box-shadow:0 8px 24px rgba(0,0,0,.3); z-index:2; }
+  .adlg .r { display:flex; gap:8px; align-items:center; margin:8px 0 10px; }
+  .adlg img { width:34px; height:34px; border-radius:9px; }
+  .adlg .acts { display:flex; justify-content:flex-end; gap:16px; color:#1a73e8; font-weight:700; }
+  .dim { filter:brightness(.5); }
+
   .splash { position:fixed; inset:0; background:var(--c); color:#fff; display:flex; flex-direction:column;
             align-items:center; justify-content:center; gap:18px; text-align:center; padding:24px; }
   .splash img { width:110px; height:110px; border-radius:26px; box-shadow:0 10px 30px rgba(0,0,0,.25); }
   .splash .sp { width:30px; height:30px; border:3px solid rgba(255,255,255,.35); border-top-color:#fff; border-radius:50%; animation:r 0.8s linear infinite; }
   .splash a { color:#fff; font-weight:700; }
   @keyframes r { to { transform:rotate(360deg); } }
+  .arrow { position:fixed; bottom:4px; left:50%; transform:translateX(-50%); font-size:36px; animation:bob 1.2s infinite; z-index:9; }
+  @keyframes bob { 50% { transform:translate(-50%, 8px); } }
   #qr { display:flex; justify-content:center; padding:6px 0; }
-  #qr img, #qr svg { width:200px; height:200px; }
+  #qr svg { width:220px; height:220px; }
 </style>
 </head>
 <body>
 
-<!-- หน้าจอตอนเปิดจากไอคอน: เด้งไปที่ Apps Script -->
 <div class="splash hide" id="splash">
-  <img id="splashIcon" alt="">
-  <div style="font-size:20px;font-weight:700" id="splashName"></div>
+  <img class="appIcon" alt="">
+  <div style="font-size:20px;font-weight:700" class="appName"></div>
   <div class="sp"></div>
   <div id="slow" class="hide" style="font-size:15px">ถ้าหน้าไม่เปิด <a id="slowLink" href="#">แตะที่นี่</a></div>
 </div>
 
-<div class="wrap" id="main">
-  <div class="head">
-    <img id="headIcon" alt="">
-    <h1 id="appName">แอป</h1>
-    <p>ติดตั้งไอคอนไว้บนหน้าจอโทรศัพท์</p>
+<div id="main">
+  <div class="hero">
+    <img class="appIcon" alt="">
+    <h1 class="appName">แอป</h1>
+    <p id="heroSub">ติดตั้งไอคอนไว้บนหน้าจอ ใช้เวลาไม่ถึง 1 นาที</p>
   </div>
+  <div class="wrap">
 
-  <!-- ลิงก์เสีย -->
   <div class="card warn hide" id="boxError">
     <h2>ลิงก์ไม่ถูกต้อง</h2>
-    <div>ลิงก์ติดตั้งนี้ไม่สมบูรณ์ กรุณาขอลิงก์ใหม่จากผู้ที่ส่งให้</div>
+    <p class="t">ลิงก์ติดตั้งนี้ไม่สมบูรณ์ กรุณาขอลิงก์ใหม่จากผู้ที่ส่งให้</p>
   </div>
 
-  <!-- เปิดอยู่ใน LINE / แอปแชท -->
-  <div class="card warn hide" id="boxInApp">
-    <h2>ต้องเปิดในเบราว์เซอร์ก่อน</h2>
-    <div style="margin-bottom:14px">ตอนนี้เปิดอยู่ในแอปแชท ซึ่งติดตั้งไอคอนไม่ได้</div>
-    <a class="btn btn-main" id="btnExternal" href="#">เปิดใน <span id="browserName">เบราว์เซอร์</span></a>
-    <div class="note">ถ้ากดแล้วไม่เปลี่ยน ให้กดเมนู <b>⋯</b> มุมจอ แล้วเลือก “เปิดในเบราว์เซอร์” / “Open in Safari”</div>
+  <div class="hide" id="boxInApp">
+    <div class="card warn">
+      <span class="pill">ก่อนเริ่ม</span>
+      <h2>ต้องเปิดใน <span class="browserName">เบราว์เซอร์</span> ก่อน</h2>
+      <p class="t">ตอนนี้เปิดอยู่ในแอปแชท ซึ่งติดตั้งไอคอนไม่ได้ กดปุ่มด้านล่างได้เลย</p>
+      <div style="margin-top:14px"><a class="btn btn-main" id="btnExternal" href="#">เปิดใน <span class="browserName">เบราว์เซอร์</span></a></div>
+      <p class="note">ถ้ากดแล้วไม่เปลี่ยน ให้กด <b>⋯</b> มุมขวาบน แล้วเลือก “เปิดในเบราว์เซอร์” หรือ “Open in Safari”</p>
+    </div>
   </div>
 
-  <!-- iOS -->
-  <div class="card hide" id="boxIOS">
-    <h2>วิธีติดตั้งบน iPhone / iPad</h2>
-    <ol>
-      <li><div>แตะปุ่ม <b>แชร์</b>
-        <span class="ico"><svg width="14" height="16" viewBox="0 0 14 18" fill="none" stroke="#0a84ff" stroke-width="1.7"><path d="M7 1v11M3.5 4.5 7 1l3.5 3.5M4 8H1.5v9h11V8H10"/></svg></span>
-        ที่แถบด้านล่าง (หรือด้านบนบน iPad)</div></li>
-      <li><div>เลื่อนลงแล้วเลือก <b>“เพิ่มไปยังหน้าจอโฮม”</b>
-        <span class="ico"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#333" stroke-width="1.5"><rect x="1.5" y="1.5" width="13" height="13" rx="3"/><path d="M8 5v6M5 8h6"/></svg></span>
-        <br><span style="color:var(--muted);font-size:14px">(Add to Home Screen)</span></div></li>
-      <li><div>แตะ <b>“เพิ่ม”</b> มุมขวาบน — เสร็จแล้ว ไอคอนจะอยู่บนหน้าจอ</div></li>
-    </ol>
-    <div class="note" id="iosNotSafari">ถ้าไม่เห็นเมนูนี้ ให้เปิดลิงก์นี้ใน <b>Safari</b></div>
+  <!-- iPhone / iPad -->
+  <div class="hide" id="boxIOS">
+    <div class="card" id="iosNotSafari">
+      <span class="pill">ก่อนเริ่ม</span>
+      <p class="t">ถ้าทำตามขั้นตอนด้านล่างแล้วไม่เจอเมนู ให้เปิดหน้านี้ใน <b>Safari</b> (เข็มทิศสีฟ้า)</p>
+    </div>
+
+    <div class="card">
+      <div class="shead"><div class="snum">1</div><h2>กดปุ่ม “แชร์”</h2></div>
+      <p class="t">ปุ่มรูป<b>สี่เหลี่ยมมีลูกศรชี้ขึ้น</b> อยู่แถบล่างของ Safari <span style="color:var(--muted)">(iPad อยู่ด้านบนขวา)</span></p>
+      <div class="mock">
+        <div class="sb"><span>9:41</span><span>▮▮▮</span></div>
+        <div class="pg"><img class="appIcon" alt=""><div class="l" style="width:70%"></div><div class="l" style="width:50%"></div><div class="l" style="width:80%"></div><div class="l" style="width:60%"></div></div>
+        <div class="iosbar"><span>‹</span><span>›</span>
+          <span class="hot" style="background:#fff"><svg width="15" height="19" viewBox="0 0 14 18" fill="none" stroke="#0a84ff" stroke-width="1.8"><path d="M7 1v11M3.5 4.5 7 1l3.5 3.5M4 8H1.5v9h11V8H10"/></svg></span>
+          <span>📖</span><span>⧉</span></div>
+        <div class="tap" style="left:90px;bottom:-6px">👆</div>
+      </div>
+      <p class="note">ไม่เห็นแถบล่าง? แตะด้านล่างของจอ 1 ครั้ง หรือเลื่อนหน้าขึ้นเล็กน้อย</p>
+    </div>
+
+    <div class="card">
+      <div class="shead"><div class="snum">2</div><h2>เลือก “เพิ่มไปยังหน้าจอโฮม”</h2></div>
+      <p class="t">เลื่อนรายการลงมาจนเจอ <b>เพิ่มไปยังหน้าจอโฮม</b> <span style="color:var(--muted)">(Add to Home Screen)</span></p>
+      <div class="mock">
+        <div class="sb"><span>9:41</span><span>▮▮▮</span></div>
+        <div class="sheet">
+          <div class="hd"><img class="appIcon" alt=""><div><b class="appName"></b><br><span style="color:#888;font-size:10px">github.io</span></div></div>
+          <div class="grp"><div class="row">คัดลอก <span>⧉</span></div><div class="row">เพิ่มบุ๊กมาร์ก <span>📖</span></div></div>
+          <div class="grp"><div class="row">ค้นหาในหน้า <span>🔍</span></div><div class="row hot">เพิ่มไปยังหน้าจอโฮม <span>⊞</span></div><div class="row">มาร์กอัป <span>✎</span></div></div>
+        </div>
+        <div class="tap" style="right:40px;top:192px">👆</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="shead"><div class="snum">3</div><h2>กด “เพิ่ม” มุมขวาบน</h2></div>
+      <p class="t">ไม่ต้องแก้ชื่อ กด <b>เพิ่ม</b> ได้เลย</p>
+      <div class="mock">
+        <div class="sb"><span>9:41</span><span>▮▮▮</span></div>
+        <div class="addb">
+          <div class="top"><span class="b">ยกเลิก</span><b>เพิ่มไปยังหน้าจอโฮม</b><span class="b hot" style="font-weight:700;padding:0 3px">เพิ่ม</span></div>
+          <div class="bx"><img class="appIcon" alt=""><div><b class="appName"></b><br><span style="color:#888;font-size:10px">github.io</span></div></div>
+        </div>
+        <div class="tap" style="right:0px;top:54px">👆</div>
+      </div>
+    </div>
   </div>
   <div class="arrow hide" id="iosArrow">⬇️</div>
 
   <!-- Android -->
-  <div class="card hide" id="boxAndroid">
-    <h2>ติดตั้งบน Android</h2>
-    <button class="btn btn-main hide" id="btnInstall">ติดตั้งแอป</button>
-    <div id="androidManual">
-      <ol>
-        <li><div>แตะเมนู <b>⋮</b> มุมขวาบนของ Chrome</div></li>
-        <li><div>เลือก <b>“ติดตั้งแอป”</b> หรือ <b>“เพิ่มลงในหน้าจอหลัก”</b></div></li>
-        <li><div>แตะ <b>“ติดตั้ง” / “เพิ่ม”</b> — ไอคอนจะอยู่บนหน้าจอ</div></li>
-      </ol>
+  <div class="hide" id="boxAndroid">
+    <div class="card hide" id="androidQuick">
+      <div class="shead"><div class="snum">1</div><h2>กดปุ่มติดตั้ง</h2></div>
+      <div style="margin:12px 0 4px"><button class="btn btn-main" id="btnInstall">📲 ติดตั้งแอป</button></div>
+      <p class="t" style="margin-top:12px">จากนั้นกด <b>ติดตั้ง</b> ในหน้าต่างที่เด้งขึ้นมา</p>
+      <div class="mock">
+        <div class="sb"><span>9:41</span><span>▮▮▮</span></div>
+        <div class="pg dim" style="height:190px"><img class="appIcon" alt=""><div class="l" style="width:70%"></div><div class="l" style="width:50%"></div></div>
+        <div class="adlg"><b>ติดตั้งแอปไหม</b><div class="r"><img class="appIcon" alt=""><div><b class="appName"></b><br><span style="color:#888;font-size:10px">github.io</span></div></div><div class="acts"><span>ยกเลิก</span><span class="hot" style="padding:0 3px">ติดตั้ง</span></div></div>
+        <div class="tap" style="right:12px;top:176px">👆</div>
+      </div>
     </div>
-    <div class="note hide" id="androidDone">ติดตั้งแล้ว เปิดจากไอคอนบนหน้าจอได้เลย</div>
+
+    <div id="androidManual">
+      <div class="card">
+        <div class="shead"><div class="snum">1</div><h2>กด ⋮ มุมขวาบน</h2></div>
+        <p class="t">กดปุ่ม<b>จุด 3 จุด</b> ที่มุมขวาบนของ Chrome</p>
+        <div class="mock">
+          <div class="sb"><span>9:41</span><span>▮▮▮</span></div>
+          <div class="curl"><span class="u">github.io/…</span><span class="d hot">⋮</span></div>
+          <div class="pg"><img class="appIcon" alt=""><div class="l" style="width:70%"></div><div class="l" style="width:50%"></div><div class="l" style="width:80%"></div></div>
+          <div class="tap" style="right:0px;top:54px">👆</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="shead"><div class="snum">2</div><h2>เลือก “เพิ่มลงในหน้าจอหลัก”</h2></div>
+        <p class="t">หรือ <b>ติดตั้งแอป</b> แล้วแต่รุ่นเครื่อง <span style="color:var(--muted)">(Add to Home screen / Install app)</span></p>
+        <div class="mock">
+          <div class="sb"><span>9:41</span><span>▮▮▮</span></div>
+          <div class="curl"><span class="u">github.io/…</span><span class="d">⋮</span></div>
+          <div class="pg dim" style="height:200px"></div>
+          <div class="amenu" style="top:46px"><div>แท็บใหม่</div><div>ประวัติการเข้าชม</div><div>ดาวน์โหลด</div><div>บุ๊กมาร์ก</div><div class="hot">📲 เพิ่มลงในหน้าจอหลัก</div><div>การตั้งค่า</div></div>
+          <div class="tap" style="right:30px;top:198px">👆</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="shead"><div class="snum">3</div><h2>กด “ติดตั้ง” หรือ “เพิ่ม”</h2></div>
+        <p class="t">บางเครื่องจะถามอีกครั้ง ให้กด <b>เพิ่ม</b> หรือ <b>อนุญาต</b></p>
+        <div class="mock">
+          <div class="sb"><span>9:41</span><span>▮▮▮</span></div>
+          <div class="pg dim" style="height:190px"></div>
+          <div class="adlg"><b>เพิ่มลงในหน้าจอหลัก</b><div class="r"><img class="appIcon" alt=""><div><b class="appName"></b></div></div><div class="acts"><span>ยกเลิก</span><span class="hot" style="padding:0 3px">เพิ่ม</span></div></div>
+          <div class="tap" style="right:12px;top:162px">👆</div>
+        </div>
+      </div>
+    </div>
+    <div class="card done hide" id="androidDone">
+      <h2>✅ ติดตั้งแล้ว</h2>
+      <p class="t">เปิดจากไอคอนบนหน้าจอได้เลย</p>
+    </div>
   </div>
 
-  <!-- คอมพิวเตอร์ -->
+  <div class="card done hide" id="boxDone">
+    <div class="shead"><div class="snum" style="background:#16a34a">✓</div><h2>เสร็จแล้ว! ไอคอนอยู่บนหน้าจอ</h2></div>
+    <p class="t">ครั้งต่อไปกดไอคอนนี้เพื่อใช้งานได้เลย ไม่ต้องหาลิงก์ใน LINE อีก</p>
+    <div class="mock">
+      <div class="sb" style="background:#6e8fc4;color:#fff"><span>9:41</span><span>▮▮▮</span></div>
+      <div class="home">
+        <div class="a"><div></div></div><div class="a"><div></div></div><div class="a"><div></div></div><div class="a"><div></div></div>
+        <div class="a"><div></div></div><div class="a hot"><img class="appIcon" alt=""><span class="appName"></span></div><div class="a"><div></div></div><div class="a"><div></div></div>
+        <div class="a"><div></div></div><div class="a"><div></div></div><div class="a"><div></div></div><div class="a"><div></div></div>
+      </div>
+    </div>
+  </div>
+
   <div class="card hide" id="boxDesktop">
     <h2>สแกนด้วยโทรศัพท์เพื่อติดตั้ง</h2>
     <div id="qr"></div>
-    <div class="note" style="text-align:center">เปิดกล้องโทรศัพท์แล้วสแกน QR นี้</div>
+    <p class="note" style="text-align:center">เปิดกล้องโทรศัพท์ แล้วสแกน QR นี้</p>
   </div>
 
   <a class="btn btn-ghost hide" id="btnOpenNow" href="#">เปิดใช้งานเลย (ไม่ติดตั้ง)</a>
+  </div>
 </div>
 
 <script src="common.js"></script>
@@ -137,34 +267,32 @@
   const iconId = cleanIconId(params.get('i'));
   const $ = id => document.getElementById(id);
   const show = id => $(id).classList.remove('hide');
+  const hide = id => $(id).classList.add('hide');
 
   document.documentElement.style.setProperty('--c', color);
   document.title = name;
   $('metaTitle').content = name;
   $('metaTheme').content = color;
-  $('appName').textContent = name;
-  $('splashName').textContent = name;
+  document.querySelectorAll('.appName').forEach(e => e.textContent = name);
 
   if (!target) { show('boxError'); return; }
 
-  // ----- เปิดจากไอคอนบนหน้าจอ -> เด้งไปที่ Apps Script ทันที -----
+  // opened from the home-screen icon -> go straight to Apps Script
   if (IS_STANDALONE || params.get('launch') === '1') {
-    $('main').classList.add('hide');
+    hide('main');
     show('splash');
     $('slowLink').href = target;
     setTimeout(() => show('slow'), 2500);
     location.replace(target);
-    drawAll(); // วาดไอคอนให้ splash (ไม่ต้องรอ)
+    drawAll();
     return;
   }
 
-  // ----- ลบพารามิเตอร์ของ LINE ออกจาก URL (ไม่ให้ติดไปกับไอคอน) -----
   if (params.has('openExternalBrowser') && !IN_LINE) {
     params.delete('openExternalBrowser');
     history.replaceState(null, '', location.pathname + '?' + params.toString());
   }
 
-  // ----- วาดไอคอน + ตั้งค่า manifest (ต้องรอฟอนต์ไทยโหลดก่อน) -----
   if (!iconId) try { await Promise.race([document.fonts.load('700 64px Sarabun', iconText), new Promise(r => setTimeout(r, 1500))]); } catch (e) {}
   drawAll();
 
@@ -175,31 +303,36 @@
     const u = new URL(location.href);
     u.searchParams.set('openExternalBrowser', '1');
     $('btnExternal').href = u.toString();
-    $('browserName').textContent = IS_IOS ? 'Safari' : 'Chrome';
+    document.querySelectorAll('.browserName').forEach(e => e.textContent = IS_IOS ? 'Safari' : 'Chrome');
     show('boxInApp');
     return;
   }
 
   if (IS_IOS) {
-    show('boxIOS');
+    $('heroSub').textContent = 'ติดตั้งบน iPhone ใน 3 ขั้นตอน ทำตามภาพด้านล่างได้เลย';
+    show('boxIOS'); show('boxDone');
     const isSafari = /Safari/.test(UA) && !/CriOS|FxiOS|EdgiOS|OPiOS/.test(UA);
-    if (isSafari) { $('iosNotSafari').classList.add('hide'); if (!/iPad/.test(UA)) show('iosArrow'); }
+    if (isSafari) { hide('iosNotSafari'); if (!/iPad/.test(UA)) show('iosArrow'); }
+    window.addEventListener('scroll', () => { if (scrollY > 200) hide('iosArrow'); }, { passive: true });
   } else if (IS_ANDROID) {
-    show('boxAndroid');
+    $('heroSub').textContent = 'ติดตั้งบน Android ทำตามภาพด้านล่างได้เลย';
+    show('boxAndroid'); show('boxDone');
     let deferred = null;
     window.addEventListener('beforeinstallprompt', e => {
       e.preventDefault(); deferred = e;
-      show('btnInstall'); $('androidManual').classList.add('hide');
+      $('heroSub').textContent = 'ติดตั้งบน Android แค่ 2 แตะ';
+      show('androidQuick'); hide('androidManual');
     });
     $('btnInstall').onclick = async () => {
       if (!deferred) return;
       deferred.prompt();
       const r = await deferred.userChoice;
-      if (r.outcome === 'accepted') { $('btnInstall').classList.add('hide'); show('androidDone'); }
+      if (r.outcome === 'accepted') { hide('androidQuick'); show('androidDone'); }
       deferred = null;
     };
-    window.addEventListener('appinstalled', () => { $('btnInstall').classList.add('hide'); show('androidDone'); });
+    window.addEventListener('appinstalled', () => { hide('androidQuick'); hide('androidManual'); show('androidDone'); });
   } else {
+    $('heroSub').textContent = 'หน้านี้สำหรับโทรศัพท์มือถือ';
     show('boxDesktop');
     try {
       const qr = qrcode(0, 'M'); qr.addData(location.href); qr.make();
@@ -222,25 +355,17 @@
     }
     $('touchIcon').href = i180;
     $('favIcon').href = i192;
-    $('headIcon').src = i512;
-    $('splashIcon').src = i512;
+    document.querySelectorAll('.appIcon').forEach(e => e.src = i512);
 
-    // manifest แบบสร้างสด (ไม่ต้องเก็บไฟล์ต่อแอปใน repo)
     const base = location.origin + location.pathname;
     const keep = new URLSearchParams();
     ['s', 'u', 'n', 't', 'c', 'i'].forEach(k => params.get(k) && keep.set(k, params.get(k)));
     const startUrl = base + '?' + keep.toString() + '&launch=1';
     const manifest = {
-      id: startUrl,
-      name: name,
-      short_name: name.slice(0, 12),
-      start_url: startUrl,
-      scope: base.replace(/[^/]*$/, ''),
-      display: 'standalone',
-      background_color: color,
-      theme_color: color,
+      id: startUrl, name: name, short_name: name.slice(0, 12),
+      start_url: startUrl, scope: base.replace(/[^/]*$/, ''),
+      display: 'standalone', background_color: color, theme_color: color,
       icons: [
-        { src: i192, sizes: '192x192', type: 'image/png', purpose: 'any' },
         { src: i512, sizes: '512x512', type: 'image/png', purpose: 'any' },
         { src: m512, sizes: '512x512', type: 'image/png', purpose: 'maskable' }
       ]
