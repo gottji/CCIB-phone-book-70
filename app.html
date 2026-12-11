@@ -84,6 +84,16 @@
   .adlg img { width:34px; height:34px; border-radius:9px; }
   .adlg .acts { display:flex; justify-content:flex-end; gap:16px; color:#1a73e8; font-weight:700; }
   .dim { filter:brightness(.5); }
+  .ios26 { display:flex; align-items:center; gap:6px; padding:7px 8px 9px; background:#f7f7f9; border-top:1px solid #ddd; }
+  .ios26 .cb { width:28px; height:28px; border-radius:50%; background:#fff; box-shadow:0 1px 3px rgba(0,0,0,.15); display:flex; align-items:center; justify-content:center; font-size:15px; font-weight:700; color:#222; }
+  .ios26 .urlp { flex:1; height:28px; border-radius:14px; background:#fff; box-shadow:0 1px 3px rgba(0,0,0,.15); display:flex; align-items:center; justify-content:center; font-size:11px; color:#333; }
+  .imenu { position:absolute; right:8px; bottom:52px; width:160px; background:rgba(250,250,252,.97); border-radius:14px; box-shadow:0 8px 24px rgba(0,0,0,.25); text-align:left; z-index:2; overflow:visible; }
+  .imenu div { display:flex; justify-content:space-between; padding:8px 12px; border-bottom:1px solid #e5e5ea; }
+  .imenu div:last-child { border-bottom:0; }
+  .imenu .hot { font-weight:700; }
+  .tg { width:34px; height:20px; border-radius:10px; background:#34c759; position:relative; }
+  .tg::after { content:""; position:absolute; right:2px; top:2px; width:16px; height:16px; border-radius:50%; background:#fff; }
+
 
   .splash { position:fixed; inset:0; background:var(--c); color:#fff; display:flex; flex-direction:column;
             align-items:center; justify-content:center; gap:18px; text-align:center; padding:24px; }
@@ -91,8 +101,8 @@
   .splash .sp { width:30px; height:30px; border:3px solid rgba(255,255,255,.35); border-top-color:#fff; border-radius:50%; animation:r 0.8s linear infinite; }
   .splash a { color:#fff; font-weight:700; }
   @keyframes r { to { transform:rotate(360deg); } }
-  .arrow { position:fixed; bottom:4px; left:50%; transform:translateX(-50%); font-size:36px; animation:bob 1.2s infinite; z-index:9; }
-  @keyframes bob { 50% { transform:translate(-50%, 8px); } }
+  .arrow { position:fixed; bottom:4px; right:14px; left:auto; transform:none; font-size:36px; animation:bob 1.2s infinite; z-index:9; }
+  @keyframes bob { 50% { transform:translate(0, 8px); } }
   #qr { display:flex; justify-content:center; padding:6px 0; }
   #qr svg { width:220px; height:220px; }
 </style>
@@ -137,22 +147,32 @@
     </div>
 
     <div class="card">
-      <div class="shead"><div class="snum">1</div><h2>กดปุ่ม “แชร์”</h2></div>
-      <p class="t">ปุ่มรูป<b>สี่เหลี่ยมมีลูกศรชี้ขึ้น</b> อยู่แถบล่างของ Safari <span style="color:var(--muted)">(iPad อยู่ด้านบนขวา)</span></p>
+      <div class="shead"><div class="snum">1</div><h2>กดปุ่ม ⋯ (จุดสามจุด)</h2></div>
+      <p class="t">อยู่<b>มุมขวาล่าง</b>ของ Safari ข้างช่องที่อยู่เว็บ</p>
       <div class="mock">
         <div class="sb"><span>9:41</span><span>▮▮▮</span></div>
         <div class="pg"><img class="appIcon" alt=""><div class="l" style="width:70%"></div><div class="l" style="width:50%"></div><div class="l" style="width:80%"></div><div class="l" style="width:60%"></div></div>
-        <div class="iosbar"><span>‹</span><span>›</span>
-          <span class="hot" style="background:#fff"><svg width="15" height="19" viewBox="0 0 14 18" fill="none" stroke="#0a84ff" stroke-width="1.8"><path d="M7 1v11M3.5 4.5 7 1l3.5 3.5M4 8H1.5v9h11V8H10"/></svg></span>
-          <span>📖</span><span>⧉</span></div>
-        <div class="tap" style="left:90px;bottom:-6px">👆</div>
+        <div class="ios26"><span class="cb">‹</span><span class="urlp">github.io</span><span class="cb hot">⋯</span></div>
+        <div class="tap" style="right:2px;bottom:-8px">👆</div>
       </div>
-      <p class="note">ไม่เห็นแถบล่าง? แตะด้านล่างของจอ 1 ครั้ง หรือเลื่อนหน้าขึ้นเล็กน้อย</p>
+      <p class="note">iPhone รุ่นเก่า (iOS 18 ลงไป): ปุ่มแชร์ <b>⬆️</b> อยู่กลางแถบล่างเลย กดปุ่มนั้นแล้วข้ามไปขั้นที่ 3 · ไม่เห็นแถบล่าง? แตะด้านล่างของจอ 1 ครั้ง</p>
     </div>
 
     <div class="card">
-      <div class="shead"><div class="snum">2</div><h2>เลือก “เพิ่มไปยังหน้าจอโฮม”</h2></div>
-      <p class="t">เลื่อนรายการลงมาจนเจอ <b>เพิ่มไปยังหน้าจอโฮม</b> <span style="color:var(--muted)">(Add to Home Screen)</span></p>
+      <div class="shead"><div class="snum">2</div><h2>กด “แชร์”</h2></div>
+      <p class="t">ในเมนูที่เด้งขึ้นมา กด <b>แชร์</b> <span style="color:var(--muted)">(Share)</span></p>
+      <div class="mock">
+        <div class="sb"><span>9:41</span><span>▮▮▮</span></div>
+        <div class="pg" style="height:170px"></div>
+        <div class="imenu"><div class="hot">แชร์ <span>⬆️</span></div><div>เพิ่มบุ๊กมาร์ก <span>📖</span></div><div>เพิ่มไปยังรายการโปรด <span>☆</span></div><div>แท็บใหม่ <span>＋</span></div></div>
+        <div class="ios26"><span class="cb">‹</span><span class="urlp">github.io</span><span class="cb">⋯</span></div>
+        <div class="tap" style="right:16px;top:80px">👆</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="shead"><div class="snum">3</div><h2>เลือก “เพิ่มไปยังหน้าจอโฮม”</h2></div>
+      <p class="t">เลื่อนรายการลงมาจนเจอ <b>เพิ่มไปยังหน้าจอโฮม</b> <span style="color:var(--muted)">(Add to Home Screen)</span> ถ้าไม่เห็น ให้กด <b>ดูเพิ่มเติม</b></p>
       <div class="mock">
         <div class="sb"><span>9:41</span><span>▮▮▮</span></div>
         <div class="sheet">
@@ -165,13 +185,14 @@
     </div>
 
     <div class="card">
-      <div class="shead"><div class="snum">3</div><h2>กด “เพิ่ม” มุมขวาบน</h2></div>
-      <p class="t">ไม่ต้องแก้ชื่อ กด <b>เพิ่ม</b> ได้เลย</p>
+      <div class="shead"><div class="snum">4</div><h2>กด “เพิ่ม” มุมขวาบน</h2></div>
+      <p class="t">ไม่ต้องแก้ชื่อ ถ้ามีสวิตช์ <b>เปิดเป็นเว็บแอป</b> ให้เปิดไว้ (สีเขียว) แล้วกด <b>เพิ่ม</b></p>
       <div class="mock">
         <div class="sb"><span>9:41</span><span>▮▮▮</span></div>
         <div class="addb">
           <div class="top"><span class="b">ยกเลิก</span><b>เพิ่มไปยังหน้าจอโฮม</b><span class="b hot" style="font-weight:700;padding:0 3px">เพิ่ม</span></div>
           <div class="bx"><img class="appIcon" alt=""><div><b class="appName"></b><br><span style="color:#888;font-size:10px">github.io</span></div></div>
+          <div class="bx" style="justify-content:space-between"><span>เปิดเป็นเว็บแอป</span><span class="tg"></span></div>
         </div>
         <div class="tap" style="right:0px;top:54px">👆</div>
       </div>
@@ -328,7 +349,7 @@
   }
 
   if (IS_IOS) {
-    $('heroSub').textContent = 'ติดตั้งบน iPhone ใน 3 ขั้นตอน ทำตามภาพด้านล่างได้เลย';
+    $('heroSub').textContent = 'ติดตั้งบน iPhone ใน 4 ขั้นตอน ทำตามภาพด้านล่างได้เลย';
     show('boxIOS'); show('boxDone');
     const isSafari = /Safari/.test(UA) && !/CriOS|FxiOS|EdgiOS|OPiOS/.test(UA);
     if (isSafari) { hide('iosNotSafari'); if (!/iPad/.test(UA)) show('iosArrow'); }
