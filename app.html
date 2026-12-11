@@ -123,7 +123,7 @@
     <div class="card warn">
       <span class="pill">ก่อนเริ่ม</span>
       <h2>ต้องเปิดใน <span class="browserName">เบราว์เซอร์</span> ก่อน</h2>
-      <p class="t">ตอนนี้เปิดอยู่ในแอปแชท ซึ่งติดตั้งไอคอนไม่ได้ กดปุ่มด้านล่างได้เลย</p>
+      <p class="t">ตอนนี้เปิดอยู่ในแอปอื่น (เช่น LINE หรือ Google Lens) ซึ่งติดตั้งไอคอนไม่ได้ กดปุ่มด้านล่างได้เลย</p>
       <div style="margin-top:14px"><a class="btn btn-main" id="btnExternal" href="#">เปิดใน <span class="browserName">เบราว์เซอร์</span></a></div>
       <p class="note">ถ้ากดแล้วไม่เปลี่ยน ให้กด <b>⋯</b> มุมขวาบน แล้วเลือก “เปิดในเบราว์เซอร์” หรือ “Open in Safari”</p>
     </div>
@@ -226,6 +226,17 @@
         </div>
       </div>
     </div>
+
+    <div class="card warn" id="androidTip">
+      <span class="pill">กดติดตั้งแล้วไม่เห็นไอคอน?</span>
+      <p class="t">มือถือ <b>Xiaomi / POCO / Redmi</b> (และ OPPO, vivo บางรุ่น) ต้องอนุญาตให้ Chrome สร้างไอคอนก่อน ทำครั้งเดียว:</p>
+      <ol class="t" style="padding-left:22px;margin:8px 0 0">
+        <li><b>การตั้งค่า</b> → <b>แอป</b> → <b>จัดการแอป</b> → <b>Chrome</b></li>
+        <li><b>สิทธิ์อื่นๆ</b> → <b>ทางลัดบนหน้าจอหลัก</b> → <b>อนุญาต</b></li>
+        <li>กลับมาหน้านี้ แล้วติดตั้งอีกครั้ง (หรือกด ⋮ → เพิ่มลงในหน้าจอหลัก)</li>
+      </ol>
+      <p class="note">Samsung: ปัดขึ้นเพื่อดูลิ้นชักแอป ไอคอนอาจอยู่ในนั้น กดค้างแล้วลากมาวางหน้าจอได้</p>
+    </div>
     <div class="card done hide" id="androidDone">
       <h2>✅ ติดตั้งแล้ว</h2>
       <p class="t">เปิดจากไอคอนบนหน้าจอได้เลย</p>
@@ -303,6 +314,14 @@
     const u = new URL(location.href);
     u.searchParams.set('openExternalBrowser', '1');
     $('btnExternal').href = u.toString();
+    if (IS_ANDROID && !IN_LINE) {
+      const nu = new URL(location.href); nu.searchParams.delete('openExternalBrowser');
+      $('btnExternal').href = 'intent://' + nu.host + nu.pathname + nu.search + '#Intent;scheme=https;package=com.android.chrome;end';
+    }
+    if (IS_IOS && !IN_LINE) {
+      const nu = new URL(location.href); nu.searchParams.delete('openExternalBrowser');
+      $('btnExternal').href = 'x-safari-https://' + nu.host + nu.pathname + nu.search;
+    }
     document.querySelectorAll('.browserName').forEach(e => e.textContent = IS_IOS ? 'Safari' : 'Chrome');
     show('boxInApp');
     return;

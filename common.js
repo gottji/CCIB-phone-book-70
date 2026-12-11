@@ -97,7 +97,7 @@ const UA = navigator.userAgent;
 const IS_IOS = /iPhone|iPad|iPod/.test(UA) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const IS_ANDROID = /Android/i.test(UA);
 const IN_LINE = /\bLine\//i.test(UA);
-const IN_OTHER_INAPP = /FBAN|FBAV|Instagram|MicroMessenger|TikTok/i.test(UA);
+const IN_OTHER_INAPP = /FBAN|FBAV|Instagram|MicroMessenger|TikTok|GSA\//i.test(UA) || (/Android/i.test(UA) && /; wv\)/.test(UA));
 const IS_STANDALONE = window.matchMedia('(display-mode: standalone)').matches ||
   window.matchMedia('(display-mode: fullscreen)').matches ||
   window.matchMedia('(display-mode: minimal-ui)').matches ||
